@@ -92,7 +92,32 @@ spectatorManager = new SpectatorManager(configManager);
 ```
 * Example Use Spectator Command
 ```
-Lobby lobby = main.getLobbyManager().getLobbys(player);
+package com.artyz.paintball.Command;
+
+import com.artyz.minigameapi.Command.Command;
+import com.artyz.minigameapi.Instance.Lobby;
+import com.artyz.minigameapi.Manager.SpectatorManager;
+import com.artyz.paintball.PaintBall;
+import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class SpectatorCommand extends Command {
+
+    private PaintBall main;
+    private SpectatorManager spectatorManager;
+
+    public SpectatorCommand(PaintBall main) {
+        super(main, "spectator");
+
+        this.main = main;
+        this.spectatorManager = main.getSpectatorManager();
+
+    }
+
+    @Override
+    public void execute(Player player, String[] args) {
+        Lobby lobby = main.getLobbyManager().getLobbys(player);
         boolean spectate = spectatorManager.isSpectator(player);
         if (args.length == 0){
             if (!spectate){
@@ -123,4 +148,7 @@ Lobby lobby = main.getLobbyManager().getLobbys(player);
                 player.sendMessage(ChatColor.GRAY + "You are leaving spectator mode.");
             }
         }
+    }
+}
+
 ```
